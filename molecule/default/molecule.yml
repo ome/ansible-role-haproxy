@@ -13,9 +13,9 @@ platforms:
     image_version: latest
     command: /sbin/init
     privileged: true
-  - name: haproxy-u1604
+  - name: haproxy-u2004
     image: ubuntu
-    image_version: '16.04'
+    image_version: '20.04'
 provisioner:
   name: ansible
   lint:
