@@ -4,7 +4,7 @@
   pre_tasks:
     - name: install curl
       become: true
-      apt:
+      apt-get:
         name: curl
         state: present
         force: yes
