@@ -6,7 +6,7 @@
       become: true
       apt:
         name: curl
-        state: present
+        state: absent
       when: ansible_facts['os_family'] == "Ubuntu"
     - name: Install dependencies
       package:
