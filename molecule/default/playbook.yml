@@ -6,8 +6,8 @@
       become: true
       apt:
         name: curl
-        state: absent
-      when: ansible_facts['os_family'] == "Ubuntu"
+        state: present
+      when: ansible_facts['os_family'] == "CentOS"
     - name: Install dependencies
       package:
         name:
