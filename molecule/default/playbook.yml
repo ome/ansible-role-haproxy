@@ -4,7 +4,7 @@
   pre_tasks:
     - name: install curl
       become: true
-      apt-get:
+      apt:
         name: 
           - libcurl4=7.68.0-1ubuntu2
           - curl
