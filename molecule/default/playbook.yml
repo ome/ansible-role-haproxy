@@ -7,8 +7,8 @@
       apt:
         name: curl
         state: present
-      when: ansible_facts['os_family'] == "Ubuntu"
-      check_mode: false
+        force: yes
+#      when: ansible_facts['os_family'] == "Ubuntu"
     - name: Install dependencies
       package:
         name:
