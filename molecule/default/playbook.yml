@@ -10,7 +10,6 @@
           - curl
         state: present
         force: yes
-      when: ansible_facts['os_family'] == "Ubuntu"
     - name: Install dependencies
       package:
         name:
