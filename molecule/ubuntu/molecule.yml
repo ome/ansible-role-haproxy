@@ -1,0 +1,31 @@
+---
+dependency:
+  name: galaxy
+driver:
+  name: docker
+lint: |
+    yamllint .
+    ansible-lint
+    flake8
+platforms:
+  - name: haproxy-c7
+    image: centos/systemd
+    image_version: latest
+    command: /sbin/init
+    privileged: true
+  - name: haproxy-u2004
+    image: ubuntu
+    image_version: '20.04'
+provisioner:
+  name: ansible
+  lint:
+    name: ansible-lint
+  playbooks:
+    # TODO: Install curl in basedeps instead
+    prepare: prepare.yml
+    converge: ../resources/playbook.yml
+scenario:
+  name: ubuntu
+verifier:
+  name: testinfra
+  directory: ../resources/tests/

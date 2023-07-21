@@ -22,9 +22,9 @@ provisioner:
     name: ansible-lint
   playbooks:
     # TODO: Install curl in basedeps instead
-    prepare: prepare.yml
-    converge: playbook.yml
+    converge: ../resources/playbook.yml
 scenario:
-  name: default
+  name: centos
 verifier:
   name: testinfra
+  directory: ../resources/tests/
