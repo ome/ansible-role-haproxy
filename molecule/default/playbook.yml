@@ -2,14 +2,6 @@
 - name: Converge
   hosts: all
   pre_tasks:
-    - name: install curl
-      become: true
-      apt:
-        name: 
-          - libcurl4=7.68.0-1ubuntu2
-          - curl
-        state: present
-        force: yes
     - name: Install dependencies
       package:
         name:

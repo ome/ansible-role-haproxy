@@ -20,6 +20,10 @@ provisioner:
   name: ansible
   lint:
     name: ansible-lint
+  playbooks:
+    # TODO: Install curl in basedeps instead
+    prepare: prepare.yml
+    converge: playbook.yml
 scenario:
   name: default
 verifier:
