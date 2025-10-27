@@ -3,12 +3,16 @@
   hosts: all
   pre_tasks:
     - name: Install dependencies
-      package:
+      become: true
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 86400
         name:
           - curl
           - rsyslog
           - openssl
         state: present
+    
     - name: Ensure dummy certificate is in place
       command: >-
         openssl req -x509 -nodes -days 365 -newkey rsa:2048
